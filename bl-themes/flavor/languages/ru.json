@@ -1,0 +1,15 @@
+{
+	"theme-data": {
+		"name": "Flavor",
+		"description": "Простая и понятная тема для блога, созданная на основе Tailwind CSS. Имеет центрированный макет, элегантную типографику с использованием Inter font и прелестные изумрудные акценты."
+	},
+	"read-more": "Читать далее",
+	"reading-time": "Время чтения",
+	"read": "читать",
+	"back-to-home": "На главную",
+	"previous": "Предыдущая",
+	"next": "Следующая",
+	"the-page-you-are-looking-for-does-not-exist-or-has-been-moved": "The page you are looking for does not exist or has been moved.",
+	"in-this-section": "In this section",
+	"social-links": "Social links"
+}

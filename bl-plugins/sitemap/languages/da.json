@@ -1,0 +1,7 @@
+{
+	"plugin-data": {
+		"description": "Denne udvidelse genererer en sitemap.xml fil, der indeholder en liste over siderne på dit websted. Dette hjælper søgemaskiner med at organisere og filtrere indhold fra deres websted.",
+		"name": "Sitemap"
+	},
+	"sitemap-url": "Sitemap URL"
+}

@@ -1,0 +1,8 @@
+{
+	"plugin-data":
+	{
+		"name": "Sitemap",
+		"description": "Deze plugin genereert het bestand sitemap.xml met daarin de structuur van deze website. Zoekmachines kunnen hiervan gebruikmaken bij het organiseren en filteren van de inhoud."
+	},
+	"sitemap-url": "URL sitemap"
+}
