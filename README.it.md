@@ -1,4 +1,4 @@
-# Kang CMS
+# Kang_CMS
 
 [![English](https://img.shields.io/badge/Language-English-blue.svg)](README.md)
 [![Español](https://img.shields.io/badge/Language-Español-green.svg)](README.es.md)
