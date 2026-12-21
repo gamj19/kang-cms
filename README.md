@@ -11,7 +11,7 @@
 [![Português](https://img.shields.io/badge/Language-Português-darkgreen.svg)](README.pt.md)
 [![Русский](https://img.shields.io/badge/Language-Русский-cyan.svg)](README.ru.md)
 
-Kang CMS is a rebranded build of [Bludit](https://www.bludit.com/) 4.0.0-alpha-1 by Diego Najar. It stores site data in JSON files and supports Markdown and HTML. You can run it without a separate database server.
+Kang CMS is a 4.0.0-alpha-1 by kang team. It stores site data in JSON files and supports Markdown and HTML. You can run it without a separate database server.
 
 ## Installation
 
@@ -33,14 +33,6 @@ Open [the installer](http://127.0.0.1:8000/install.php) to finish setup.
 The built-in updater downloads standard Bludit releases. Installing one can overwrite the Kang CMS name, icons, translations and theme changes. Back up the whole site and reapply the branding when you upgrade. Existing sites keep their saved titles, posts and settings.
 
 The original `bl-*` paths, plugin interfaces, language keys, version identifiers and authorship credits remain in place for compatibility.
-
-## Upstream resources
-
-- [Bludit documentation](https://docs.bludit.com)
-- [Plugin directory](https://plugins.bludit.com)
-- [Theme directory](https://themes.bludit.com)
-- [Bludit source](https://github.com/bludit/bludit)
-- [Upstream security policy](SECURITY.md)
 
 ## Reverse proxies
 
