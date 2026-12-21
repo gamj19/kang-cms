@@ -60,6 +60,3 @@ Use `"type": "bool"` for a checkbox. Set `"position": "top"` or `"position": "bo
 
 
 
-Kang is based on [Bludit](https://github.com/bludit/bludit), originally developed by Diego Najar.
-
-[MIT license](LICENSE) · Copyright © 2015–2023 Diego Najar
