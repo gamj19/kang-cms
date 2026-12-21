@@ -57,9 +57,7 @@ Open **Settings → Custom fields** and define fields as a JSON object. This exa
 
 Use `"type": "bool"` for a checkbox. Set `"position": "top"` or `"position": "bottom"` to place a field above or below the editor.
 
-## HTTP API
 
-Activate the **API** plugin under **Plugins** and copy the token from its settings. To read published pages, send a `GET` request to `/api/pages` with the `Authorization: Bearer <token>` header. Include your site's install path before `/api/pages` if Kang is installed in a subdirectory.
 
 
 Kang is based on [Bludit](https://github.com/bludit/bludit), originally developed by Diego Najar.
