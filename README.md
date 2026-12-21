@@ -61,11 +61,6 @@ Use `"type": "bool"` for a checkbox. Set `"position": "top"` or `"position": "bo
 
 Activate the **API** plugin under **Plugins** and copy the token from its settings. To read published pages, send a `GET` request to `/api/pages` with the `Authorization: Bearer <token>` header. Include your site's install path before `/api/pages` if Kang is installed in a subdirectory.
 
-## Reverse proxies
-
-Kang reads the client IP from `REMOTE_ADDR`. Behind a reverse proxy, configure your web server to set it from a trusted proxy so login throttling and visitor statistics use the correct IP. See [Apache mod_remoteip](https://httpd.apache.org/docs/current/mod/mod_remoteip.html) or the [nginx real IP module](https://nginx.org/en/docs/http/ngx_http_realip_module.html).
-
-## Credits and license
 
 Kang is based on [Bludit](https://github.com/bludit/bludit), originally developed by Diego Najar.
 
