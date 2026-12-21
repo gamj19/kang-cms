@@ -8,7 +8,7 @@
 
   Instead, report it privately through GitHub's Private Vulnerability Reporting:
 
-  **https://github.com/bludit/bludit/security/advisories/new**
+  **https://github.com/gamj19/kang-cms/security/advisories/new**
 
   This opens a private advisory visible only to the Bludit maintainers.
 
