@@ -24,7 +24,7 @@ assignees: ''
 3. See error
 -->
 
-### Bludit version
+### Kang version
 <!-- e.g. 3.15.0 -->
 
 ### PHP version

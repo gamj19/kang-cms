@@ -1,48 +1,72 @@
-# Kang CMS
+# Kang
 
-[![English](https://img.shields.io/badge/Language-English-blue.svg)](README.md)
-[![Español](https://img.shields.io/badge/Language-Español-green.svg)](README.es.md)
-[![العربية](https://img.shields.io/badge/Language-العربية-yellow.svg)](README.ar.md)
-[![中文](https://img.shields.io/badge/Language-中文-red.svg)](README.zh.md)
-[![Français](https://img.shields.io/badge/Language-Français-purple.svg)](README.fr.md)
-[![Deutsch](https://img.shields.io/badge/Language-Deutsch-orange.svg)](README.de.md)
-[![हिंदी](https://img.shields.io/badge/Language-हिंदी-lightblue.svg)](README.hi.md)
-[![日本語](https://img.shields.io/badge/Language-日本語-pink.svg)](README.ja.md)
-[![Português](https://img.shields.io/badge/Language-Português-darkgreen.svg)](README.pt.md)
-[![Русский](https://img.shields.io/badge/Language-Русский-cyan.svg)](README.ru.md)
-
-Kang CMS is a 4.0.0-alpha-1 by kang team. It stores site data in JSON files and supports Markdown and HTML. You can run it without a separate database server.
+Kang stores site data in JSON files and supports Markdown and HTML. You can run it without a separate database server.
 
 ## Installation
 
-1. Extract `kang-cms.zip` and copy the `kang-cms` folder to your PHP web server. Include the hidden `.htaccess` file.
-2. Use PHP 8.0 or newer with the mbstring, json, gd, dom, session and fileinfo extensions. Make sure PHP can write to `bl-content` and the installer can set up URL rewriting.
-3. Visit the installation directory, for example `https://example.com/kang-cms/`. Choose a language and set a password for the admin account.
-4. Open `/admin/` under your site URL. Use **Settings → General** to change your site title, slogan and social links.
+### Docker
 
-For a local preview, open the extracted folder in a terminal and run the following command.
+Clone the repository and start Kang with Docker Compose.
 
 ```bash
-php -S 127.0.0.1:8000
+git clone https://github.com/gamj19/kang-cms.git
+cd kang-cms
+docker compose up --build -d
 ```
 
-Open [the installer](http://127.0.0.1:8000/install.php) to finish setup.
+Open [the Kang installer](http://localhost:8080/install.php) and set an admin password. The default port is `8080`. To use a different port, run `KANG_PORT=8081 docker compose up --build -d` and open the installer on port `8081`.
+
+The `kang-content` Docker volume keeps posts, users, settings, and uploads across container rebuilds. Run `docker compose down` to stop the site and keep its data. Add custom plugins or themes to the project before rebuilding the image.
+
+### PHP web server
+
+1. Clone the repository or download a release archive. Copy the project files to your PHP web server, including the hidden `.htaccess` file.
+2. Use PHP 8.0 or newer with the mbstring, json, gd, dom, session, and fileinfo extensions. Make sure PHP can write to `kang-content` and set up URL rewriting.
+3. Visit the installation directory, for example `https://example.com/kang-cms/`. Choose a language and set an admin password.
+4. Open `/admin/` under your site URL. Use **Settings → General** to change your title, slogan, and social links.
 
 ## Updates and compatibility
 
-The built-in updater downloads standard Bludit releases. Installing one can overwrite the Kang CMS name, icons, translations and theme changes. Back up the whole site and reapply the branding when you upgrade. Existing sites keep their saved titles, posts and settings.
+Use the [Kang releases page](https://github.com/gamj19/kang-cms/releases) for updates. Automatic core updates require a signed Kang release feed.
 
-The original `bl-*` paths, plugin interfaces, language keys, version identifiers and authorship credits remain in place for compatibility.
+1. Back up the entire site and take it offline while replacing files.
+2. If the existing site uses `bl-content`, move that directory to `kang-content`. Use your existing directory in place of the empty one from the release. It contains your posts, uploads, users, and settings.
+3. Install the release files. Move custom plugins and themes into `kang-plugins` and `kang-themes` and update hardcoded paths and asset names. Use the `KANG` guard and `KANG_*` constants in custom PHP extensions.
+4. Use the release's `.htaccess` with the correct `RewriteBase` for your site. If you manage your own rewrite rules, protect the private directories under `kang-content` and map old `bl-content/uploads/` URLs to `kang-content/uploads/` to keep existing media links working.
+5. Bring the site back online and sign in again.
+
+See the [security policy](SECURITY.md) for private reporting.
+
+## Plugins
+
+Manage bundled plugins under **Plugins** in the admin panel. On a PHP web server with a writable plugins directory, open **Plugins → Add a plugin** to upload and activate a ZIP file. A signed Kang plugin catalog can be configured in `kang-kernel/boot/variables.php`.
+
+## Custom fields
+
+Open **Settings → Custom fields** and define fields as a JSON object. This example adds a **Source** text field to the editor.
+
+```json
+{
+  "source": {
+    "type": "string",
+    "label": "Source",
+    "placeholder": "Source name"
+  }
+}
+```
+
+Use `"type": "bool"` for a checkbox. Set `"position": "top"` or `"position": "bottom"` to place a field above or below the editor.
+
+## HTTP API
+
+Activate the **API** plugin under **Plugins** and copy the token from its settings. To read published pages, send a `GET` request to `/api/pages` with the `Authorization: Bearer <token>` header. Include your site's install path before `/api/pages` if Kang is installed in a subdirectory.
 
 ## Reverse proxies
 
-> **Note — running behind Cloudflare, nginx, Apache or another reverse proxy:** Kang CMS reads the client IP from `REMOTE_ADDR` only. Proxy headers like `X-Forwarded-For` or `CF-Connecting-IP` are **not** trusted at the PHP layer because any client can forge them. If your site sits behind a reverse proxy, configure the webserver to rewrite `REMOTE_ADDR` to the real client IP before PHP sees it — otherwise the login brute-force blocklist will block the proxy itself (locking out every visitor after enough failed logins) and visitor statistics will count all traffic as a single visitor.
->
-> - **Apache** — enable [`mod_remoteip`](https://httpd.apache.org/docs/current/mod/mod_remoteip.html) and list your upstream's IP ranges with `RemoteIPTrustedProxy`. For Cloudflare, use the header `CF-Connecting-IP` and the IP ranges published at [cloudflare.com/ips-v4](https://www.cloudflare.com/ips-v4) and [cloudflare.com/ips-v6](https://www.cloudflare.com/ips-v6).
-> - **nginx** — use the built-in [`ngx_http_realip_module`](https://nginx.org/en/docs/http/ngx_http_realip_module.html) with `set_real_ip_from` + `real_ip_header`.
->
-> No configuration is needed for direct / localhost / intranet deployments.
+Kang reads the client IP from `REMOTE_ADDR`. Behind a reverse proxy, configure your web server to set it from a trusted proxy so login throttling and visitor statistics use the correct IP. See [Apache mod_remoteip](https://httpd.apache.org/docs/current/mod/mod_remoteip.html) or the [nginx real IP module](https://nginx.org/en/docs/http/ngx_http_realip_module.html).
 
-## License
+## Credits and license
+
+Kang is based on [Bludit](https://github.com/bludit/bludit), originally developed by Diego Najar.
 
 [MIT license](LICENSE) · Copyright © 2015–2023 Diego Najar

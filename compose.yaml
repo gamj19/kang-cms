@@ -1,0 +1,10 @@
+services:
+  kang:
+    build: .
+    ports:
+      - "127.0.0.1:${KANG_PORT:-8080}:80"
+    volumes:
+      - kang-content:/var/www/html/kang-content
+
+volumes:
+  kang-content:

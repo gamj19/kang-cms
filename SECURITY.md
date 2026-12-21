@@ -2,7 +2,7 @@
 
   ## Reporting a Vulnerability
 
-  If you believe you have found a security vulnerability in Bludit, please **do
+  If you believe you have found a security vulnerability in Kang, please **do
   not** open a public GitHub issue, post in discussions, or disclose it on social
   media before it has been addressed.
 
@@ -10,13 +10,13 @@
 
   **https://github.com/gamj19/kang-cms/security/advisories/new**
 
-  This opens a private advisory visible only to the Bludit maintainers.
+  This opens a private advisory visible only to the Kang maintainers.
 
   When reporting, please include:
 
   - A clear description of the vulnerability and its impact.
   - Steps to reproduce, including a proof of concept if possible.
-  - The Bludit version, PHP version, and webserver where you reproduced it.
+  - The Kang version, PHP version, and webserver where you reproduced it.
   - Any suggested mitigation or patch.
 
   ## What to Expect
@@ -29,18 +29,18 @@
 
   ## Supported Versions
 
-  Security fixes are provided for the **latest stable release** of Bludit on the
-  `master` branch. Older versions are not supported — please upgrade before
+  Security fixes are provided for the **latest stable release** of Kang on the
+  `main` branch. Older versions are not supported — please upgrade before
   reporting issues against them.
 
   ## Scope
 
   In scope:
 
-  - The Bludit core (`bl-kernel/`, `bl-plugins/` shipped with core, `bl-themes/`
+  - The Kang core (`kang-kernel/`, `kang-plugins/` shipped with core, `kang-themes/`
     shipped with core).
   - The official admin interface.
-  - Issues that cross a security boundary Bludit enforces — for example:
+  - Issues that cross a security boundary Kang enforces — for example:
     unauthenticated access to protected functionality, privilege escalation
     between roles (e.g. author → editor or admin), cross-account access (IDOR),
     authentication or session bypass, path traversal, and active content (such
@@ -51,7 +51,7 @@
   - Third-party plugins and themes not maintained in this repository.
   - Issues that require an already-compromised admin account or server.
   - Findings that require administrator privileges and do not cross a privilege
-    boundary. A Bludit administrator can already execute arbitrary code on the
+    boundary. A Kang administrator can already execute arbitrary code on the
     server by design — installing or editing plugins and themes is unrestricted
     PHP — so "an authenticated admin can achieve RCE, write files, or read the
     database" is not in itself a vulnerability. Privilege escalation from a lower
@@ -59,7 +59,7 @@
     remains in scope.
   - Cross-site scripting or privilege escalation that relies on HTML or
     JavaScript embedded in **page content** by a user who already holds
-    content-editing permissions (author, editor, or administrator). Bludit
+    content-editing permissions (author, editor, or administrator). Kang
     intentionally renders raw HTML and Markdown in page bodies; restricting
     content-editing access to trusted users is a deployment responsibility.
     (This applies to page content only — active content smuggled through media
@@ -79,4 +79,4 @@
   Severity and scope are assessed independently by the maintainers; a CVSS score
   submitted with a report does not by itself establish impact.
 
-  Thank you for helping keep Bludit and its users safe.
+  Thank you for helping keep Kang and its users safe.

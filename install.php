@@ -1,8 +1,8 @@
 <?php
 
 /*
- * Kang CMS
- * Based on Bludit by Diego Najar (https://www.bludit.com).
+ * Kang
+ * Original software by Diego Najar.
  * Distributed under the MIT license. See LICENSE.
 */
 
@@ -30,21 +30,21 @@ if ($modulesRequiredExit) {
 	echo 'PHP modules missing:';
 	echo $modulesRequiredMissing;
 	echo '';
-	echo '<a href="https://docs.bludit.com/en/getting-started/requirements">See the PHP requirements for Kang CMS</a>.';
+	echo '<a href="https://github.com/gamj19/kang-cms#installation">See the PHP requirements for Kang</a>.';
 	exit(0);
 }
 
 // Security constant
-define('BLUDIT', true);
+define('KANG', true);
 
 // Directory separator
 define('DS', DIRECTORY_SEPARATOR);
 
 // PHP paths
 define('PATH_ROOT',		__DIR__ . DS);
-define('PATH_CONTENT',		PATH_ROOT . 'bl-content' . DS);
-define('PATH_KERNEL',		PATH_ROOT . 'bl-kernel' . DS);
-define('PATH_LANGUAGES',	PATH_ROOT . 'bl-languages' . DS);
+define('PATH_CONTENT',		PATH_ROOT . 'kang-content' . DS);
+define('PATH_KERNEL',		PATH_ROOT . 'kang-kernel' . DS);
+define('PATH_LANGUAGES',	PATH_ROOT . 'kang-languages' . DS);
 define('PATH_UPLOADS',		PATH_CONTENT . 'uploads' . DS);
 define('PATH_TMP',		PATH_CONTENT . 'tmp' . DS);
 define('PATH_PAGES',		PATH_CONTENT . 'pages' . DS);
@@ -192,7 +192,7 @@ function getLanguageList()
 	return $tmp;
 }
 
-// Check if Kang CMS is installed
+// Check if Kang is installed
 function alreadyInstalled()
 {
 	return file_exists(PATH_DATABASES . 'site.php');
@@ -214,15 +214,18 @@ RewriteEngine on
 # Base directory
 RewriteBase ' . HTML_PATH_ROOT . '
 
-# Deny direct access to the next directories
-RewriteRule ^bl-content/(databases|workspaces|pages|tmp)/.*$ - [R=404,L]
+# Deny direct access to private content directories in either layout
+RewriteRule ^(?:bl|kang)-content/(?:databases|workspaces|pages|tmp)(?:/|$) - [R=404,L]
 
-# All URL process by index.php
+# Keep uploaded media embedded before the directory rename accessible
+RewriteRule ^bl-content/uploads/(.*)$ kang-content/uploads/$1 [L]
+
+# Route other requests through index.php and forward the Authorization header
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*) index.php [PT,L]
+RewriteRule ^(.*) index.php [PT,L,E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-</IfModule>';
+</IfModule>' . PHP_EOL;
 
 	if (!file_put_contents(PATH_ROOT . '.htaccess', $htaccessContent)) {
 		if (!empty($_SERVER['SERVER_SOFTWARE'])) {
@@ -249,7 +252,7 @@ RewriteRule ^(.*) index.php [PT,L]
 
 	// Check if the directory content is writeable.
 	if (!is_writable(PATH_CONTENT)) {
-		$errorText = 'Writing test failure, check directory "bl-content" permissions.';
+		$errorText = 'Writing test failure, check directory "kang-content" permissions.';
 		error_log('[ERROR] ' . $errorText, 0);
 		array_push($output, $errorText);
 	}
@@ -257,7 +260,7 @@ RewriteRule ^(.*) index.php [PT,L]
 	return $output;
 }
 
-// Install Kang CMS
+// Install Kang
 function install($adminPassword, $timezone)
 {
 	global $L;
@@ -335,7 +338,7 @@ function install($adminPassword, $timezone)
 	// Create files
 	// ============================================================================
 
-	$dataHead = "<?php defined('BLUDIT') or die('Kang CMS.'); ?>" . PHP_EOL;
+	$dataHead = "<?php defined('KANG') or die('Kang.'); ?>" . PHP_EOL;
 
 	// Default categories and tags of the example content. The category names
 	// are translated but the keys are kept in English so the URLs are the same
@@ -348,7 +351,7 @@ function install($adminPassword, $timezone)
 		'tutorials' => $L->get('tutorials')
 	);
 	$defaultTags = array();
-	foreach (array('kang-cms' => 'Kang CMS', 'tips' => $L->get('tips'), 'welcome' => $L->get('welcome')) as $id => $name) {
+	foreach (array('kang-cms' => 'Kang', 'tips' => $L->get('tips'), 'welcome' => $L->get('welcome')) as $id => $name) {
 		// Non-latin names, eg Japanese, generate an empty key, use the English one
 		$key = Text::cleanUrl($name);
 		$defaultTags[$id] = array('key' => (empty($key) ? $id : $key), 'name' => Sanitize::html($name));
@@ -427,7 +430,7 @@ function install($adminPassword, $timezone)
 
 	// File site.php
 
-	// If Kang CMS is not installed inside a folder, the URL doesn't need finish with /
+	// If Kang is not installed inside a folder, the URL doesn't need finish with /
 	// Example (root): https://domain.com
 	// Example (inside a folder): https://domain.com/folder/
 	if (HTML_PATH_ROOT == '/') {
@@ -439,9 +442,9 @@ function install($adminPassword, $timezone)
 	$emailDomain = preg_replace('/:\d+$/', '', DOMAIN);
 
 	$data = array(
-		'title' => 'Kang CMS',
-		'slogan' => $L->get('welcome-to-bludit'),
-		'description' => $L->get('congratulations-you-have-successfully-installed-your-bludit'),
+		'title' => 'Kang',
+		'slogan' => $L->get('welcome-to-kang'),
+		'description' => $L->get('congratulations-you-have-successfully-installed-your-kang'),
 		'footer' => 'Copyright © ' . Date::current('Y'),
 		'itemsPerPage' => 6,
 		'language' => $L->currentLanguage(),
@@ -536,7 +539,7 @@ function install($adminPassword, $timezone)
 	$data = array(
 		array(
 			'date' => $currentDate,
-			'dictionaryKey' => 'welcome-to-bludit',
+			'dictionaryKey' => 'welcome-to-kang',
 			'notes' => '',
 			'idExecution' => uniqid(),
 			'method' => 'POST',
@@ -734,9 +737,14 @@ function redirect($url)
 // ============================================================================
 
 if (alreadyInstalled()) {
-	$errorText = 'Kang CMS is already installed.';
+	$errorText = 'Kang is already installed.';
 	error_log('[ERROR] ' . $errorText, 0);
 	exit($errorText);
+}
+
+if (is_file(PATH_ROOT . 'bl-content' . DS . 'databases' . DS . 'site.php')) {
+	http_response_code(409);
+	exit('An existing Kang installation was found. Move the existing content directory to kang-content before continuing. See the update instructions in README.md.');
 }
 
 // Install a demo, just call the install.php?demo=true
@@ -761,22 +769,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html lang="<?php echo $L->currentLanguageShortVersion() ?>">
 
 <head>
-	<title><?php echo $L->get('bludit-installer') ?></title>
+	<title><?php echo $L->get('kang-installer') ?></title>
 	<meta charset="<?php echo CHARSET ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta name="robots" content="noindex,nofollow">
 
 	<!-- Favicon -->
-	<link rel="shortcut icon" type="image/x-icon" href="bl-kernel/img/favicon.png?version=<?php echo time() ?>">
+	<link rel="shortcut icon" type="image/x-icon" href="kang-kernel/img/favicon.png?version=<?php echo time() ?>">
 
 	<!-- CSS -->
-	<link rel="stylesheet" type="text/css" href="bl-kernel/css/bootstrap5.min.css?version=<?php echo time() ?>">
-	<link rel="stylesheet" type="text/css" href="bl-kernel/admin/themes/booty/css/bludit.css?version=<?php echo time() ?>">
+	<link rel="stylesheet" type="text/css" href="kang-kernel/css/bootstrap5.min.css?version=<?php echo time() ?>">
+	<link rel="stylesheet" type="text/css" href="kang-kernel/admin/themes/booty/css/kang.css?version=<?php echo time() ?>">
 
 	<!-- Javascript -->
-	<script charset="utf-8" src="bl-kernel/js/jquery.min.js?version=<?php echo time() ?>"></script>
-	<script charset="utf-8" src="bl-kernel/js/bootstrap5.bundle.min.js?version=<?php echo time() ?>"></script>
-	<script charset="utf-8" src="bl-kernel/js/jstz.min.js?version=<?php echo time() ?>"></script>
+	<script charset="utf-8" src="kang-kernel/js/jquery.min.js?version=<?php echo time() ?>"></script>
+	<script charset="utf-8" src="kang-kernel/js/bootstrap5.bundle.min.js?version=<?php echo time() ?>"></script>
+	<script charset="utf-8" src="kang-kernel/js/jstz.min.js?version=<?php echo time() ?>"></script>
 
 	<style>
 		body.login {
@@ -1011,9 +1019,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 		<div class="installer-card">
 			<div class="installer-logo">
 				<div class="logo-icon">
-					<img src="bl-kernel/admin/themes/booty/logo.svg" alt="Kang CMS">
+					<img src="kang-kernel/admin/themes/booty/logo.svg" alt="Kang">
 				</div>
-				<h1><?php echo $L->get('bludit-installer') ?></h1>
+				<h1><?php echo $L->get('kang-installer') ?></h1>
 			</div>
 
 			<?php

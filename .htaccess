@@ -8,12 +8,13 @@ RewriteEngine on
 # Base directory
 RewriteBase /
 
-# Deny direct access to the next directories
-RewriteRule ^bl-content/(databases|workspaces|pages|tmp)/.*$ - [R=404,L]
+# Deny direct access to private content directories in either layout
+RewriteRule ^(?:bl|kang)-content/(?:databases|workspaces|pages|tmp)(?:/|$) - [R=404,L]
 
-# All URL process by index.php
-# The Authorization header is forwarded, Apache doesn't pass it to PHP by
-# default and the API reads the token from it
+# Keep uploaded media embedded before the directory rename accessible
+RewriteRule ^bl-content/uploads/(.*)$ kang-content/uploads/$1 [L]
+
+# Route other requests through index.php and forward the Authorization header
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*) index.php [PT,L,E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
